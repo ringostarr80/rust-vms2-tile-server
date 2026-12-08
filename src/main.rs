@@ -14,7 +14,7 @@ use std::sync::{Arc, Mutex};
 
 use rocket::fs::{relative, FileServer};
 use rocket::Error;
-use rocket_dyn_templates::Template;
+use rocket_dyn_templates::Templating;
 use routes::{api_route, ui_route};
 use vms2_tile_db_reader::sources::SQLite;
 
@@ -47,7 +47,7 @@ pub async fn main() -> Result<(), Error> {
         .mount("/", ui_route::get_routes())
         .mount("/api", api_route::get_routes())
         .mount("/vms2-tile-server/api", api_route::get_routes())
-        .attach(Template::fairing())
+        .attach(Templating::new())
         .manage(global_data)
         .launch()
         .await?;

@@ -5,7 +5,7 @@ use crate::controllers::ui::BaseUiContext;
 #[get("/")]
 pub fn index() -> Template {
     Template::render(
-        "index",
+        "index.html",
         BaseUiContext {
             active_nav_element: "home",
         },
