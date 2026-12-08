@@ -1,4 +1,4 @@
-{% extends "base_ui" %}
+{% extends "base_ui.html" %}
 
 {% block content %}
     <div id="map"></div>
