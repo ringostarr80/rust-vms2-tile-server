@@ -28,4 +28,4 @@ jobs:
       with:
         persist-credentials: false
     - name: Build
-      run: cargo build --verbose
+      run: cargo build --locked --verbose
